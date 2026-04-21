@@ -1,0 +1,27 @@
+{
+  "name": "bluetrail-ai-travel-planner",
+  "version": "1.0.0",
+  "description": "Cloud-ready AI travel planner with single-page auth and OpenAI-powered itineraries.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "travel",
+    "planner",
+    "openai",
+    "express",
+    "authentication"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "openai": "^4.104.0"
+  }
+}

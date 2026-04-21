@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderly - Your AI Travel Companion</title>
+    <meta
+      name="description"
+      content="Plan detailed trips with destination ideas, budgets in INR, transport guidance, and day-wise itineraries."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <span class="brand-mark">WA</span>
+          <span>
+            <strong>Wanderly</strong>
+            <small>Your AI Travel Companion</small>
+          </span>
+        </a>
+
+        <nav class="topbar-actions">
+          <a href="#planner" class="ghost-link">Plan Trip</a>
+          <span id="apiStatus" class="status-pill">Checking AI setup...</span>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow">Smart itineraries for every kind of traveler</p>
+            <h1>
+              Build a complete trip plan with
+              <span>budget, timing, and transport</span> in one place.
+            </h1>
+            <p class="hero-text">
+              Tell Wanderly your source, destination, travel dates, budget in
+              rupees, travelers, and interests. It will generate a practical,
+              travel-friendly itinerary with suggestions you can host and use on
+              the cloud.
+            </p>
+
+            <div class="hero-points">
+              <div>
+                <strong>INR-first planning</strong>
+                <span>Budget ranges, per-day costs, and travel estimates.</span>
+              </div>
+              <div>
+                <strong>Point-wise output</strong>
+                <span>Readable day plans with time slots and local transport.</span>
+              </div>
+              <div>
+                <strong>Destination ideas</strong>
+                <span>Discover curated places before you even start planning.</span>
+              </div>
+            </div>
+
+            <div class="hero-userbar">
+              <span id="travelerGreeting">Plan instantly with no login or signup required.</span>
+            </div>
+
+            <div class="hero-cta">
+              <a href="#planner" class="primary-btn">Start Planning</a>
+              <a href="#suggestions" class="secondary-btn">See Destinations</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="visual-card visual-card-main">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+                alt="Beach and ocean travel view"
+              />
+              <div class="visual-overlay">
+                <p>Weekend Escape</p>
+                <strong>Goa, India</strong>
+              </div>
+            </div>
+            <div class="visual-card visual-card-small">
+              <img
+                src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80"
+                alt="Mountain landscape"
+              />
+              <div class="mini-stat">
+                <span>Best for</span>
+                <strong>Nature + Adventure</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="planner-section" id="planner">
+          <div class="section-heading">
+            <p class="eyebrow">Planner workspace</p>
+            <h2>Create your AI travel itinerary</h2>
+          </div>
+
+          <div class="planner-layout">
+            <form id="plannerForm" class="planner-form">
+              <div class="field-group">
+                <label for="source">Source</label>
+                <input id="source" name="source" type="text" placeholder="Delhi" required />
+              </div>
+
+              <div class="field-group">
+                <label for="destination">Destination</label>
+                <input
+                  id="destination"
+                  name="destination"
+                  type="text"
+                  placeholder="Goa"
+                  list="destinationOptions"
+                  required
+                />
+                <datalist id="destinationOptions"></datalist>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="startDate">Start Date</label>
+                  <input id="startDate" name="startDate" type="date" required />
+                </div>
+                <div class="field-group">
+                  <label for="endDate">End Date</label>
+                  <input id="endDate" name="endDate" type="date" required />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="budget">Budget in Rupees</label>
+                  <input
+                    id="budget"
+                    name="budget"
+                    type="number"
+                    min="5000"
+                    step="1000"
+                    placeholder="45000"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="travelers">Number of Travellers</label>
+                  <input
+                    id="travelers"
+                    name="travelers"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="2"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="travellerCountry">Traveller Country Code</label>
+                <input
+                  id="travellerCountry"
+                  name="travellerCountry"
+                  type="text"
+                  maxlength="2"
+                  placeholder="IN"
+                  value="IN"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="interest">Interest</label>
+                <select id="interest" name="interest" required>
+                  <option value="nature">Nature</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="heritage">Heritage</option>
+                  <option value="food">Food</option>
+                  <option value="family">Family</option>
+                  <option value="luxury">Luxury</option>
+                  <option value="spiritual">Spiritual</option>
+                </select>
+              </div>
+
+              <button type="submit" class="primary-btn full-width">
+                Generate Detailed Itinerary
+              </button>
+            </form>
+
+            <aside class="planner-sidecard">
+              <h3>What you’ll get</h3>
+              <ul>
+                <li>Day-wise plan for your trip duration</li>
+                <li>Travel time and transport modes</li>
+                <li>Per-place spend estimates in INR</li>
+                <li>Food and local movement guidance</li>
+                <li>Budget fit summary for your traveler count</li>
+                <li>Direct access with no login wall</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="suggestion-section" id="suggestions">
+          <div class="section-heading">
+            <p class="eyebrow">Destination suggestion box</p>
+            <h2>Suggestion</h2>
+          </div>
+
+          <div class="suggestion-box">
+            <div id="suggestionGrid" class="suggestion-grid"></div>
+          </div>
+        </section>
+
+        <section class="results-section">
+          <div id="resultPlaceholder" class="result-placeholder">
+            Fill the planner and Wanderly will generate your detailed trip plan here.
+          </div>
+          <div id="resultContainer" class="result-container hidden"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
